@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>KUREGATA</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c0e10;touch-action:none;overscroll-behavior:none}#w{position:fixed;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);left:0;right:0;overflow:hidden}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}</style></head>
+<body><div id="w"></div><script>
+// 端末が横にならない時に、ゲームを90度回して映すだけのページ。端末が横になったら、回さずそのまま映す
+(function(){var w=document.getElementById('w'),f=document.createElement('iframe');
+f.allow='fullscreen;autoplay;gamepad;clipboard-write;web-share;screen-wake-lock';f.allowFullscreen=true;
+function fit(){var W=w.clientWidth,H=w.clientHeight,r=H>W;f.style.width=(r?H:W)+'px';f.style.height=(r?W:H)+'px';f.style.transform=r?'translateX('+W+'px) rotate(90deg)':''}
+try{localStorage.setItem('yoko','1')}catch(e){}
+f.src='./'+location.search+location.hash;w.appendChild(f);fit();if(location.hash)history.replaceState(null,'',location.pathname);
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)});if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+f.addEventListener('load',function(){try{f.contentWindow.focus()}catch(e){}})})();
+</script></body></html>
