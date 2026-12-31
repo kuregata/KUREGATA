@@ -6,7 +6,7 @@
 <body><div id="w"></div><script>
 // 端末が横にならない時に、ゲームを90度回して映すだけのページ。端末が横になったら、回さずそのまま映す
 (function(){var w=document.getElementById('w'),f=document.createElement('iframe');
-f.allow='fullscreen;autoplay;gamepad;clipboard-write;web-share;screen-wake-lock';f.allowFullscreen=true;
+f.allow='fullscreen;autoplay;gamepad;clipboard-write;web-share;screen-wake-lock;accelerometer;gyroscope';f.allowFullscreen=true;
 function fit(){var W=w.clientWidth,H=w.clientHeight,r=H>W;f.style.width=(r?H:W)+'px';f.style.height=(r?W:H)+'px';f.style.transform=r?'translateX('+W+'px) rotate(90deg)':''}
 try{localStorage.setItem('yoko','1')}catch(e){}
 f.src='./'+location.search+location.hash;w.appendChild(f);fit();if(location.hash)history.replaceState(null,'',location.pathname);
